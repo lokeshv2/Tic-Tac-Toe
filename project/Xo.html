@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tic-Tac-Toe Adventure</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Courier New', Courier, monospace;
+      text-align: center;
+    }
+
+    body {
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+      color: white;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 2rem;
+    }
+
+    .container {
+      max-width: 600px;
+      width: 100%;
+      text-align: center;
+      padding: 2rem;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 0 25px rgba(0, 255, 245, 0.3);
+    }
+
+    h1 {
+      font-size: 3.5rem;
+      margin-bottom: 1.5rem;
+      color: #00fff5;
+      text-shadow: 0 0 10px rgba(0, 255, 245, 0.5);
+      animation: glow 2s ease-in-out infinite alternate;
+    }
+
+    @keyframes glow {
+      from {
+        text-shadow: 0 0 10px rgba(0, 255, 245, 0.5);
+      }
+      to {
+        text-shadow: 0 0 20px rgba(0, 255, 245, 0.8);
+      }
+    }
+
+    .toplayer, .midlayer, .bottomlayer {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 10px;
+    }
+
+    .toplayer div, .midlayer div, .bottomlayer div {
+      width: 100px;
+      height: 100px;
+      background-color: white;
+      border: 2px solid #00fff5;
+      margin: 5px;
+      color: #16213e;
+      font-size: 3rem;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 25px;
+      cursor: pointer;
+      user-select: none;
+      transition: background-color 0.3s ease, box-shadow 0.3s ease;
+      box-shadow: inset 0 0 3px rgba(0, 255, 245, 0.5);
+    }
+
+    .toplayer div:hover, .midlayer div:hover, .bottomlayer div:hover {
+      background-color: #00fff5;
+      color: #16213e;
+      box-shadow: 0 0 15px rgba(0, 255, 245, 0.8);
+    }
+
+    .reset {
+      margin-top: 20px;
+      border: none;
+      border-radius: 25px;
+      background-color: #00fff5;
+      color: #16213e;
+      padding: 12px 30px;
+      width: 180px;
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 1.2rem;
+      cursor: pointer;
+      font-weight: bold;
+      box-shadow: 0 0 25px rgba(0, 255, 245, 0.8);
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    .reset:hover {
+      background-color: #0af0f5;
+      color: #0d1a27;
+      box-shadow: 0 0 35px rgba(0, 255, 245, 1);
+    }
+
+    .result, .winscount {
+      margin: 10px 0;
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #00fff5;
+      text-shadow: 0 0 10px rgba(0, 255, 245, 0.7);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Tic-Tac-Toe: Human vs Human</h1>
+    <div class="toplayer">
+      <div class="s1" onclick="handleClick('s1')"></div>
+      <div class="s2" onclick="handleClick('s2')"></div>
+      <div class="s3" onclick="handleClick('s3')"></div>
+    </div>
+    <div class="midlayer">
+      <div class="s4" onclick="handleClick('s4')"></div>
+      <div class="s5" onclick="handleClick('s5')"></div>
+      <div class="s6" onclick="handleClick('s6')"></div>
+    </div>
+    <div class="bottomlayer">
+      <div class="s7" onclick="handleClick('s7')"></div>
+      <div class="s8" onclick="handleClick('s8')"></div>
+      <div class="s9" onclick="handleClick('s9')"></div>
+    </div>
+    <p class="result"></p>
+    <p class="winscount"></p>
+    <button class="reset" onclick="resetAll()">Reset</button>
+  </div>
+
+  <script>
+    let currentPlayer = 'X';
+    const wins = { X: 0, O: 0 };
+    let board = ['s1','s2','s3','s4','s5','s6','s7','s8','s9'];
+
+    const winPatterns = [
+      [0,1,2],[3,4,5],[6,7,8],
+      [0,3,6],[1,4,7],[2,5,8],
+      [0,4,8],[2,4,6]
+    ];
+
+    function handleClick(place){
+      const idx = board.indexOf(place);
+      if(typeof board[idx] === 'string'){
+        board[idx] = currentPlayer;
+        document.querySelector('.'+place).textContent = currentPlayer;
+        if(checkWinner(currentPlayer)){
+          showResult(`${currentPlayer} wins!`);
+          updateWins(currentPlayer);
+          resetBoard();
+        } else if(isDraw()){
+          showResult('Draw');
+          resetBoard();
+        } else {
+          currentPlayer = currentPlayer === 'X' ? 'O' : 'X';
+        }
+      } else {
+        alert('Already clicked');
+      }
+    }
+
+    function checkWinner(player){
+      return winPatterns.some(pattern =>
+        pattern.every(i => board[i] === player)
+      );
+    }
+
+    function isDraw(){
+      return board.every(c => c === 'X' || c === 'O');
+    }
+
+    function showResult(text){
+      document.querySelector('.result').textContent = text;
+    }
+
+    function updateWins(player){
+      wins[player]++;
+      document.querySelector('.winscount').textContent = `X Wins: ${wins.X} | O Wins: ${wins.O}`;
+    }
+
+    function resetBoard(){
+      board = ['s1','s2','s3','s4','s5','s6','s7','s8','s9'];
+      currentPlayer = 'X';
+      document.querySelectorAll('.toplayer div, .midlayer div, .bottomlayer div').forEach(div => div.textContent = '');
+      document.querySelector('.result').textContent = '';
+    }
+
+    function resetAll(){
+      resetBoard();
+      wins.X = 0;
+      wins.O = 0;
+      document.querySelector('.winscount').textContent = '';
+    }
+  </script>
+</body>
+</html>

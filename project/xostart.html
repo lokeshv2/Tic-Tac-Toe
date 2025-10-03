@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tic Tac Toe Adventure</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Courier New', Courier, monospace;
+      text-align: center;
+    }
+
+    body {
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+      color: white;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 2rem;
+    }
+
+    .container {
+      max-width: 800px;
+      width: 100%;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 3.5rem;
+      margin-bottom: 1rem;
+      color: #00fff5;
+      text-shadow: 0 0 10px rgba(0, 255, 245, 0.5);
+      animation: glow 2s ease-in-out infinite alternate;
+    }
+
+    @keyframes glow {
+      from {
+        text-shadow: 0 0 10px rgba(0, 255, 245, 0.5);
+      }
+      to {
+        text-shadow: 0 0 20px rgba(0, 255, 245, 0.8);
+      }
+    }
+
+    .game-modes {
+      display: flex;
+      gap: 2rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 2rem;
+    }
+
+    .mode-section {
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 15px;
+      padding: 2rem;
+      backdrop-filter: blur(5px);
+      flex: 1 1 300px;
+      box-shadow: 0 0 15px rgba(0, 255, 245, 0.3);
+      transition: box-shadow 0.3s ease;
+    }
+
+    .mode-section:hover {
+      box-shadow: 0 0 30px rgba(0, 255, 245, 0.6);
+    }
+
+    .mode-title {
+      font-size: 1.75rem;
+      color: #00fff5;
+      margin-bottom: 1.5rem;
+      text-shadow: 0 0 8px rgba(0, 255, 245, 0.7);
+    }
+
+    .mode-buttons {
+      display: flex;
+      gap: 1.5rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .game-button {
+      background: rgba(0, 255, 245, 0.1);
+      border: 2px solid #00fff5;
+      color: #00fff5;
+      padding: 1rem 2rem;
+      border-radius: 10px;
+      font-size: 1.2rem;
+      cursor: pointer;
+      text-decoration: none;
+      min-width: 180px;
+      font-weight: bold;
+      transition: all 0.3s ease;
+      user-select: none;
+    }
+
+    .game-button:hover {
+      background: #00fff5;
+      color: #16213e;
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(0, 255, 245, 0.5);
+    }
+
+    /* Custom scrollbar for better aesthetics */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #00fff5;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Tic Tac Toe Adventure</h1>
+    <div class="game-modes">
+      <div class="mode-section">
+        <h2 class="mode-title">Multiplayer Mode</h2>
+        <div class="mode-buttons">
+          <a href="Xo.html" class="game-button">Player vs Player</a>
+        </div>
+      </div>
+
+      <div class="mode-section">
+        <h2 class="mode-title">Single Player Mode</h2>
+        <div class="mode-buttons">
+          <a href="comp.html" class="game-button">Computer Mode</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
